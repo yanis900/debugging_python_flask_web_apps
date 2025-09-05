@@ -11,13 +11,13 @@ def get_posts():
     posts = repository.all()
     return render_template('index.html.jinja2', posts=posts)
 
-
 @app.route('/', methods=['POST'])
 def create_post():
     post = Post(None,
                 request.form['title'],
                 request.form['content'],
-                request.form['tags'].split(','))
+                str(request.form['tags'].split(',')).strip())
+    print(post)
     post = repository.create(post)
     return redirect(url_for('get_posts'))
 

@@ -17,4 +17,4 @@ class PostRepository:
         return post
 
     def _generate_next_id(self):
-        return max([post.id for post in self.store]) + 1
+        return max([post.id for post in self.store], default=0) + 1
